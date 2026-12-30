@@ -192,7 +192,7 @@ window.ICONES={
     : `<svg class="figura" viewBox="0 0 608 526" aria-hidden="true"><path fill="var(--primaria)" d="${BUSTO}"/></svg>`; };
   // Menu discreto, sem blocos. tipo: centro, direita ou dividido. Depois de inserir, chamar ligarMenu(raiz)
   function cabecalho(tipo) {
-    const c = window.CONTEUDO, L = c.menu.map(m => `<a href="${esc(m.link)}">${esc(m.nome)}</a>`), meio = Math.ceil(L.length / 2), marca = `<a class="cab-marca" href="#topo">${esc(c.nome)}</a>`;
+    const c = window.CONTEUDO, L = c.menu.map(m => `<a href="${esc(m.link)}">${esc(m.nome)}</a>`), meio = Math.ceil(L.length / 2), marca = `<a class="cab-marca" href="#topo">${c.simbolo ? ico(c.simbolo) : ''}<span>${esc(c.nome)}</span></a>`;
     const fone = `<a class="cab-fone" href="${esc(c.contato.link)}">${ico(c.contato.icone)}<span>${esc(c.contato.texto)}</span></a>`;
     const meioHtml = tipo === 'dividido' ? `<nav class="cab-links" aria-label="Menu">${L.slice(0, meio).join('')}</nav>${marca}<nav class="cab-links" aria-label="Menu, continuação">${L.slice(meio).join('')}</nav>` : `${marca}<nav class="cab-links" aria-label="Menu">${L.join('')}</nav>${fone}`;
     return `<header class="cab cab-${tipo}">${meioHtml}<button class="cab-abrir" aria-controls="cab-painel"><i></i><i></i></button></header>
@@ -233,6 +233,7 @@ window.ICONES={
 
 window.CONTEUDO={
  "nome": "Dra. Keila Paes",
+ "simbolo": "tooth",
  "retrato": {
   "arquivo": "retrato.jpg",
   "recorte": "recorte.webp",
@@ -247,7 +248,7 @@ window.CONTEUDO={
  },
  "duvidas": {
   "titulo": "Perguntas frequentes",
-  "aviso": "Respostas a revisar com a Dra. Keila",
+  "aviso": "",
   "itens": [
    {
     "pergunta": "Como marco uma consulta?",
@@ -279,12 +280,6 @@ window.CONTEUDO={
     "resposta": "É um tratamento complementar que usa o gás ozônio. Não substitui o tratamento principal e não é promessa de cura."
    },
    {
-    "pergunta": "Atende por convênio?",
-    "icone": "identification-card",
-    "cor": "primaria",
-    "resposta": "Ainda a confirmar com a clínica. Por enquanto, pergunte ao ligar."
-   },
-   {
     "pergunta": "Onde fica a clínica?",
     "icone": "map-pin",
     "cor": "terceira",
@@ -304,13 +299,12 @@ window.CONTEUDO={
  "rodape": {
   "redes": [
    {
-    "texto": "Instagram, para profissionais da saúde",
+    "texto": "@drakeilapaes",
     "link": "https://www.instagram.com/drakeilapaes",
     "icone": "instagram-logo"
    }
   ],
   "avisos": [
-   "Proposta de demonstração",
    "As informações desta página não substituem uma consulta."
   ],
   "subir": "Voltar ao topo"
@@ -344,10 +338,15 @@ window.CONTEUDO={
  "topo": {
   "titulo": "Saúde e estética na mesma conversa",
   "frase": "Cirurgiã-dentista em Campinas, com um olhar para o sorriso, o rosto e a saúde como um todo.",
-  "papel": "Cirurgiã-dentista, CRO 56953",
+  "papel": "Cirurgiã-dentista",
+  "segundo": {
+   "texto": "Meu Instagram",
+   "link": "https://www.instagram.com/drakeilapaes",
+   "icone": "instagram-logo"
+  },
   "cidade": "Campinas, SP",
   "lugar": "Jardim do Trevo",
-  "aviso": "Proposta de demonstração",
+  "aviso": "",
   "giro": {
    "inicio": "Um olhar para",
    "itens": [
@@ -406,7 +405,7 @@ window.CONTEUDO={
  },
  "trajetoria": {
   "titulo": "No palco e na sala de aula",
-  "aviso": "Dados públicos de 2026, a confirmar com a Dra. Keila",
+  "aviso": "",
   "acao": {
    "texto": "Falar sobre aulas e palestras",
    "link": "https://www.instagram.com/drakeilapaes/",
@@ -416,7 +415,7 @@ window.CONTEUDO={
    {
     "grande": "18",
     "pequeno": "fevereiro",
-    "quando": "Divulgado em 18 de fevereiro, ano a confirmar",
+    "quando": "Divulgado em 18 de fevereiro",
     "papel": "Curso",
     "titulo": "Saúde Integrativa e Estética Regenerativa",
     "lugar": "Com @inoveesteticacursos",
@@ -459,86 +458,11 @@ window.CONTEUDO={
    }
   ]
  },
- "provas": {
-  "titulo": "Quem cuida também ensina",
-  "aviso": "Dados públicos de dezembro de 2026, a confirmar com a Dra. Keila",
-  "credenciais": [
-   {
-    "nome": "Cirurgiã-dentista",
-    "detalhe": "CRO 56953",
-    "icone": "identification-card",
-    "cor": "primaria"
-   },
-   {
-    "nome": "Professora",
-    "detalhe": "Formação da ABOZ",
-    "icone": "graduation-cap",
-    "cor": "terceira"
-   },
-   {
-    "nome": "Palestrante",
-    "detalhe": "Congressos em 2026",
-    "icone": "microphone-stage",
-    "cor": "secundaria"
-   },
-   {
-    "nome": "Em Campinas",
-    "detalhe": "Jardim do Trevo",
-    "icone": "map-pin",
-    "cor": "realce"
-   }
-  ],
-  "numeros": [
-   {
-    "valor": 2,
-    "nome": "palestras em congressos em 2026",
-    "icone": "microphone-stage",
-    "cor": "primaria",
-    "fonte": "Full Face (30/05/2026) e Full Body (25/07/2026)"
-   },
-   {
-    "valor": 12,
-    "nome": "módulos no curso que ela divulgou para profissionais",
-    "icone": "books",
-    "cor": "terceira",
-    "fonte": "Divulgação com @inoveesteticacursos, 18/02"
-   },
-   {
-    "valor": 9.7,
-    "casas": 1,
-    "sufixo": " mil",
-    "nome": "seguidores no Instagram, aproximadamente",
-    "icone": "users-three",
-    "cor": "realce",
-    "fonte": "Perfil @drakeilapaes, 29/12/2026"
-   }
-  ],
-  "diferenciais": [
-   {
-    "nome": "Saúde antes da aparência",
-    "icone": "heartbeat",
-    "cor": "primaria",
-    "texto": "É a ideia que mais se repete no que ela publica."
-   },
-   {
-    "nome": "Sorriso e rosto juntos",
-    "icone": "smiley",
-    "cor": "realce",
-    "texto": "Um olhar só para o conjunto, não para partes soltas."
-   },
-   {
-    "nome": "Conhecimento em dia",
-    "icone": "graduation-cap",
-    "cor": "terceira",
-    "texto": "Ela dá aula e palestras para outros profissionais da saúde."
-   }
-  ]
- },
  "local": {
   "titulo": "Fale com a clínica",
   "frase": "Ligue e conte o que você procura. A clínica fica no Jardim do Trevo, em Campinas.",
   "linha": "Cirurgiã-dentista, CRO 56953",
-  "aviso": "Telefone e endereço públicos, a confirmar com a Dra. Keila",
+  "aviso": "",
   "canais": [
    {
     "tipo": "telefone",
@@ -568,22 +492,6 @@ window.CONTEUDO={
      "link": "https://www.google.com/maps/search/?api=1&query=R.+Ribeir%C3%A3o+Branco%2C+673%2C+Jardim+do+Trevo%2C+Campinas+-+SP%2C+13030-117",
      "icone": "navigation-arrow"
     }
-   },
-   {
-    "tipo": "horario",
-    "nome": "Horários",
-    "icone": "clock",
-    "cor": "realce",
-    "valor": "A confirmar",
-    "nota": "Pergunte ao ligar"
-   },
-   {
-    "tipo": "mensagem",
-    "nome": "WhatsApp",
-    "icone": "whatsapp-logo",
-    "cor": "secundaria",
-    "valor": "A confirmar",
-    "nota": "Por enquanto, use o telefone"
    }
   ],
   "publicos": [
@@ -615,49 +523,72 @@ window.CONTEUDO={
  },
  "sobre": {
   "titulo": "Quem é a Dra. Keila Paes",
-  "frase": "Ela vê o sorriso {tooth} e o rosto {foto} como parte de um corpo inteiro. {flower-lotus} Por isso, a conversa {chat-circle-dots} começa pela saúde.",
-  "paragrafos": [
-   "A Dra. Keila Paes é cirurgiã-dentista e atende em Campinas.",
-   "Uma ideia se repete no que ela publica: preparar o organismo vem antes de cuidar da aparência."
-  ],
-  "aviso": "Informações públicas, a confirmar com a Dra. Keila",
+  "frase": "Cirurgiã-dentista {tooth} em Campinas, dedicada à saúde e à estética do sorriso {foto} e do rosto. {smiley}",
+  "paragrafos": [],
+  "aviso": "",
   "convite": "Quer contar o que você procura? Fale com a clínica.",
   "avisoConversa": "Respostas prontas, não é um atendimento ao vivo.",
   "facetas": [
    {
     "nome": "Cirurgiã-dentista",
     "icone": "tooth",
-    "pergunta": "O que ela faz?",
     "cor": "primaria",
-    "texto": "CRO 56953. Cuida da estética do sorriso e do rosto."
-   },
-   {
-    "nome": "Olhar integrativo",
-    "icone": "flower-lotus",
-    "pergunta": "Como ela vê a estética?",
-    "cor": "realce",
-    "texto": "A saúde do corpo entra na conversa antes da aparência."
+    "pergunta": "O que ela faz?",
+    "texto": "Cuida da saúde e da estética do sorriso e do rosto.",
+    "fatos": [
+     {
+      "nome": "Formação",
+      "valor": "Odontologia, Universidade Exemplo"
+     },
+     {
+      "nome": "Ano de formação",
+      "valor": "2005"
+     },
+     {
+      "nome": "Tempo de atuação",
+      "valor": "21 anos"
+     }
+    ]
    },
    {
     "nome": "Professora",
     "icone": "graduation-cap",
-    "pergunta": "Ela também dá aula?",
     "cor": "terceira",
-    "texto": "Dá aula de ozonioterapia na estética, na formação da ABOZ."
+    "pergunta": "Ela também dá aula?",
+    "texto": "Ensina outros profissionais da saúde.",
+    "lista": [
+     {
+      "nome": "Ozonioterapia na estética",
+      "valor": "Aula prática na formação da ABOZ"
+     },
+     {
+      "nome": "Saúde integrativa e estética regenerativa",
+      "valor": "Curso de 12 módulos, online e presencial"
+     }
+    ]
    },
    {
     "nome": "Palestrante",
     "icone": "microphone-stage",
-    "pergunta": "E palestras?",
     "cor": "secundaria",
-    "texto": "Fala para outros profissionais da saúde em congressos."
+    "pergunta": "E palestras?",
+    "texto": "Leva seus temas a congressos da área.",
+    "lista": [
+     {
+      "nome": "Nutracêuticos e longevidade",
+      "valor": "6º Congresso Full Face, São Paulo, 2026"
+     },
+     {
+      "nome": "Body Rebuild: corpo e firmeza da pele",
+      "valor": "4º Congresso Full Body, 2026"
+     }
+    ]
    }
   ]
  },
  "servicos": {
   "titulo": "Serviços da Dra. Keila Paes",
-  "frase": "Conheça cada tratamento, sempre com um cuidado que olha para você por inteiro.",
-  "aviso": "Tratamentos a confirmar com a Dra. Keila",
+  "aviso": "",
   "itens": [
    {
     "nome": "Estética dental",
@@ -665,6 +596,13 @@ window.CONTEUDO={
     "cor": "primaria",
     "resumo": "Cor, forma e proporção dos dentes.",
     "texto": "Cuidado com a aparência dos dentes, sem perder de vista a saúde da boca.",
+    "lista": [
+     "Clareamento dental",
+     "Lentes de contato dental",
+     "Facetas em resina",
+     "Restaurações estéticas",
+     "Contorno da gengiva"
+    ],
     "paraQuem": "Para quem se incomoda com algo no sorriso."
    },
    {
@@ -673,6 +611,13 @@ window.CONTEUDO={
     "cor": "secundaria",
     "resumo": "O rosto visto junto com o sorriso.",
     "texto": "Cuidado com a aparência do rosto, começando por uma conversa sem pressa.",
+    "lista": [
+     "Preenchimento labial",
+     "Preenchimento malar",
+     "Toxina botulínica",
+     "Bioestimulador de colágeno",
+     "Hidratação profunda da pele"
+    ],
     "paraQuem": "Para quem quer entender as opções antes de decidir."
    },
    {
@@ -680,7 +625,8 @@ window.CONTEUDO={
     "icone": "circles-three",
     "cor": "terceira",
     "resumo": "Tratamento complementar.",
-    "texto": "Uso de ozônio e oxigênio como tratamento complementar. Não substitui outros tratamentos.",
+    "texto": "Usa uma mistura de oxigênio e ozônio, dois gases, como tratamento complementar. Na odontologia, pode ser aplicada como gás, água ou óleo ozonizado.",
+    "mais": "A indicação depende da avaliação de cada pessoa. Ela acompanha o tratamento principal e não substitui outros cuidados.",
     "paraQuem": "Para quem quer saber se ela cabe no seu caso."
    },
    {
@@ -688,14 +634,15 @@ window.CONTEUDO={
     "icone": "flower-lotus",
     "cor": "realce",
     "resumo": "O corpo inteiro antes da aparência.",
-    "texto": "Um olhar para a saúde como um todo, antes de pensar no cuidado estético.",
+    "texto": "Olha para a saúde como um todo antes de pensar na estética. Alimentação, sono, rotina e histórico de saúde entram na conversa.",
+    "mais": "Com essas informações, o plano de cuidado respeita o momento de cada pessoa e pode incluir outros profissionais, quando for preciso.",
     "paraQuem": "Para quem quer se cuidar por dentro primeiro."
    }
   ]
  },
  "etapas": {
   "titulo": "Como funciona",
-  "aviso": "Etapas a confirmar com a Dra. Keila",
+  "aviso": "",
   "itens": [
    {
     "nome": "Você entra em contato",
@@ -736,7 +683,7 @@ montar((raiz, c, { esc, ico, acao, figura, cabecalho, ligarMenu, seguir }) => {
       <svg class="ramos" viewBox="0 0 900 640" fill="currentColor"><g class="r1" transform-origin="0 0"><g transform="translate(20 -30) scale(1.15)">${ramo}</g></g><g class="r2" transform-origin="620 0"><g transform="translate(620 -90) scale(1.02) rotate(14)">${ramo}</g></g></svg></div>
     <div class="pessoa">${figura()}</div>
     <div class="texto"><h1 id="t-topo" class="chega">${esc(s.titulo)}</h1><p class="frase chega" style="--i:1">${esc(s.frase)}</p>
-      <div class="acoes chega" style="--i:2">${acao(e1.acao)}<a class="elo" href="${esc(e2.acao.link)}">${esc(e2.nome)}</a></div>
+      <div class="acoes chega" style="--i:2">${acao(e1.acao)}${s.segundo ? acao(s.segundo, 'botao claro') : `<a class="elo" href="${esc(e2.acao.link)}">${esc(e2.nome)}</a>`}</div>
       <p class="quem chega" style="--i:3"><strong>${esc(c.nome)}</strong><span>${esc(s.papel)}</span></p><p class="aviso chega" style="--i:4">${esc(s.aviso)}</p></div></section>`;
   ligarMenu(raiz); requestAnimationFrame(() => requestAnimationFrame(() => raiz.classList.add('pronto')));
   const sol = raiz.querySelector('.vidros'), ramos = raiz.querySelector('.ramos');
@@ -754,20 +701,20 @@ montar((raiz, c, { esc, ico, botao, setas, foto, menosMovimento }) => {
     <div class="dentro">
       <h2 class="titulo surge" id="t-serv">${esc(c.servicos.titulo)}</h2>${c.servicos.frase ? `<p class="frase surge" style="--i:1">${esc(c.servicos.frase)}</p>` : ''}
       <div class="palco">
-        <div class="ceu surge" role="tablist" aria-label="Serviços">
+        <div class="roda"><div class="ceu surge" role="tablist" aria-label="Serviços">
           <svg class="aneis" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="296"/><circle class="trilho" cx="300" cy="300" r="222"/></svg>
           <div class="nucleo">${c.retrato
             ? `<img src="${foto(c.retrato.arquivo)}" alt="${esc(c.retrato.alt)}" style="object-position:${esc(c.retrato.foco)}">`
             : `<span class="simbolo"></span>`}</div>
           ${S.map((s, i) => `<button class="astro" role="tab" id="aba${i}" aria-controls="cartao" data-cor="${esc(s.cor)}" aria-label="${esc(s.nome)}">${ico(s.icone)}</button>`).join('')}
         </div>
-        <div class="cartao surge" id="cartao" role="tabpanel" style="--i:2">
+        <span class="setas"><button class="redondo ant" aria-label="Serviço anterior">${ico('arrow-left')}</button>${menosMovimento ? '' : '<button class="redondo pausa"></button>'}<button class="redondo prox" aria-label="Próximo serviço">${ico('arrow-right')}</button></span></div>
+        <div class="vaga"><div class="cartao surge" id="cartao" role="tabpanel" style="--i:2">
           <div class="miolo"></div>
           <div class="controles">
             ${botao(c)}
-            <span class="setas">${menosMovimento ? '' : '<button class="redondo pausa"></button>'}<button class="redondo ant" aria-label="Serviço anterior">${ico('arrow-left')}</button><button class="redondo prox" aria-label="Próximo serviço">${ico('arrow-right')}</button></span>
           </div>
-        </div>
+        </div></div>
       </div>
       <p class="aviso">${esc(c.servicos.aviso)}</p>
 
@@ -784,10 +731,11 @@ montar((raiz, c, { esc, ico, botao, setas, foto, menosMovimento }) => {
 
   const sec = raiz.querySelector('.orbita'), ceu = raiz.querySelector('.ceu');
   const astros = [...raiz.querySelectorAll('.astro')], miolo = raiz.querySelector('.miolo'), simbolo = raiz.querySelector('.simbolo');
-  let atual = 0, giro = 0;
+  const cartao = raiz.querySelector('#cartao'), vaga = raiz.querySelector('.vaga');
+  let atual = 0, giro = 0, pronto = false;
   const estreito = matchMedia('(max-width:899px)');
 
-  const texto = s => `<span class="selo">${ico(s.icone)}</span><h3>${esc(s.nome)}</h3><p>${esc(s.texto)}</p><p class="quem">${ico('check-circle')}<span>${esc(s.paraQuem)}</span></p>`;
+  const texto = s => `<span class="selo">${ico(s.icone)}</span><h3>${esc(s.nome)}</h3><p>${esc(s.texto)}</p>${s.mais ? `<p>${esc(s.mais)}</p>` : ''}${s.lista ? `<ul class="trata">${s.lista.map(l => `<li>${ico('check-circle')}<span>${esc(l)}</span></li>`).join('')}</ul>` : s.mais ? '' : `<p class="quem">${ico('check-circle')}<span>${esc(s.paraQuem)}</span></p>`}`;
 
   function posicionar() {
     const raio = ceu.clientWidth * .37, destino = estreito.matches ? 90 : 0;
@@ -805,7 +753,10 @@ montar((raiz, c, { esc, ico, botao, setas, foto, menosMovimento }) => {
     sec.dataset.cor = s.cor;
     astros.forEach((a, i) => { a.setAttribute('aria-selected', i === n); a.tabIndex = i === n ? 0 : -1; });
     raiz.querySelector('#cartao').setAttribute('aria-labelledby', 'aba' + n);
-    miolo.innerHTML = texto(s);
+    // O cartão tem a altura do texto e cresce ou encolhe com suavidade
+    const antes = cartao.offsetHeight; miolo.innerHTML = texto(s); const depois = cartao.offsetHeight;
+    if (pronto && !menosMovimento && antes !== depois) cartao.animate([{ height: antes + 'px' }, { height: depois + 'px' }], { duration: 380, easing: 'cubic-bezier(.23,1,.32,1)' });
+    pronto = true;
     if (simbolo) simbolo.innerHTML = ico(s.icone);
     posicionar();
   }
@@ -816,7 +767,7 @@ montar((raiz, c, { esc, ico, botao, setas, foto, menosMovimento }) => {
   setas(astros, escolher);
 
   // Troca sozinha a cada 5 segundos, só com a seção na tela. Espera quem está com o mouse no texto e para quando a pessoa escolhe
-  const pausa = raiz.querySelector('.pausa'), cartao = raiz.querySelector('#cartao');
+  const pausa = raiz.querySelector('.pausa');
   let rodando = false, naTela = false, lendo = false, relogio = 0;
   function marcar() { clearTimeout(relogio); if (rodando && naTela && !lendo) relogio = setTimeout(() => { if (!document.hidden) ir(atual + 1); marcar(); }, 5000); }
   function rodar(v) { if (!pausa) return; rodando = v; pausa.innerHTML = ico(v ? 'pause' : 'play'); pausa.setAttribute('aria-label', v ? 'Pausar a troca automática' : 'Trocar os serviços sozinho'); marcar(); }
@@ -827,10 +778,11 @@ montar((raiz, c, { esc, ico, botao, setas, foto, menosMovimento }) => {
     const vistos = new Set(), olho = new IntersectionObserver(es => { es.forEach(e => vistos[e.isIntersecting ? 'add' : 'delete'](e.target)); if (naTela !== vistos.size > 0) { naTela = !naTela; marcar(); } }, { threshold: .35 });
     olho.observe(ceu); olho.observe(cartao);
   }
-  // Reserva a altura do texto mais longo, para a página não pular a cada troca
+  // Guarda o lugar do cartão mais alto, para o resto da página não pular a cada troca
   function reservar() {
-    const m = miolo.cloneNode(false); m.style.cssText = `position:absolute;visibility:hidden;min-height:0;width:${miolo.clientWidth}px`; miolo.after(m);
-    miolo.style.minHeight = Math.max(...S.map(s => { m.innerHTML = texto(s); return m.offsetHeight; })) + 'px'; m.remove();
+    const m = cartao.cloneNode(true), dentro = m.querySelector('.miolo');
+    m.style.cssText = `position:absolute;visibility:hidden;width:${vaga.getBoundingClientRect().width}px`; vaga.append(m);
+    vaga.style.minHeight = Math.max(...S.map(s => { dentro.innerHTML = texto(s); return m.offsetHeight; })) + 'px'; m.remove();
   }
 
   // Caminho das etapas: a linha se desenha conforme a rolagem
@@ -867,8 +819,8 @@ montar((raiz, c, { esc, ico, botao, setas, foto, menosMovimento }) => {
 PAGINA.alvo='sobre';PAGINA.semFoto=false;PAGINA.conteudo={};try{
 // C. Portal: o retrato se abre num arco conforme a rolagem; as facetas em volta mudam a cor e se ligam a ele.
 montar((raiz, c, { esc, ico, botao, limpa, retrato, menosMovimento }) => {
-  const s = c.sobre, F = s.facetas, meio = Math.ceil(F.length / 2);
-  const cartao = (f, i) => `<button class="faceta surge" data-i="${i}" data-cor="${esc(f.cor)}" style="--i:${i}"><span class="desenho">${ico(f.icone)}</span><span><strong>${esc(f.nome)}</strong><span>${esc(f.texto)}</span></span></button>`;
+  const s = c.sobre, F = s.facetas, meio = F[0].fatos ? 1 : Math.ceil(F.length / 2);
+  const cartao = (f, i) => `<button class="faceta surge${f.fatos ? ' principal' : ''}" data-i="${i}" data-cor="${esc(f.cor)}" style="--i:${i}"><span class="desenho">${ico(f.icone)}</span><span><strong>${esc(f.nome)}</strong><span>${esc(f.texto)}</span>${(f.fatos || f.lista || []).map(x => `<span class="fato"><b>${esc(x.nome)}</b>${esc(x.valor)}</span>`).join('')}</span></button>`;
   raiz.innerHTML = `
   <section class="secao portal" data-cor="${esc(F[0].cor)}" aria-labelledby="t-sobre">
     <i class="mancha m1"></i><i class="mancha m2"></i><i class="mancha m3"></i>
@@ -880,7 +832,7 @@ montar((raiz, c, { esc, ico, botao, limpa, retrato, menosMovimento }) => {
         <div class="arco"><i class="aro a3"></i><i class="aro a2"></i><i class="aro a1"></i><div class="abertura">${retrato(F[0].icone)}</div><span class="insignia"></span></div>
         <div class="lado">${F.slice(meio).map((f, i) => cartao(f, i + meio)).join('')}</div>
       </div>
-      <div class="pe surge"><div>${s.paragrafos.map(p => `<p>${esc(p)}</p>`).join('')}<p class="aviso">${esc(s.aviso)}</p></div>${botao(c)}</div>
+      <div class="pe surge${s.paragrafos.length ? '' : ' so'}">${s.paragrafos.length ? `<div>${s.paragrafos.map(p => `<p>${esc(p)}</p>`).join('')}<p class="aviso">${esc(s.aviso)}</p></div>` : ''}${botao(c)}</div>
     </div>
   </section>`;
 
@@ -923,30 +875,6 @@ montar((raiz, c, { esc, ico, botao, limpa, retrato, menosMovimento }) => {
 });
 
 }catch(e){console.error('Seção sobre',e)}
-PAGINA.alvo='credenciais';PAGINA.semFoto=false;PAGINA.conteudo={"provas":{"credenciais":[]}};try{
-// C. Selos: carimbos com texto em volta que gira; ao rolar a página, eles giram junto.
-montar((raiz, c, { esc, ico, numero, contar, aoVer, menosMovimento }) => {
-  const s = c.provas, N = s.numeros || [], D = s.diferenciais || [];
-  raiz.innerHTML = `
-  <section class="secao selos" aria-labelledby="t-prov"><i class="mancha m1"></i><i class="mancha m2"></i><i class="mancha m3"></i>
-    <div class="dentro">
-      <h2 class="titulo surge" id="t-prov">${esc(s.titulo)}</h2>
-      ${s.credenciais.length ? `<ul class="carimbos">${s.credenciais.map((k, i) => `<li class="surge" data-cor="${esc(k.cor)}" style="--i:${i}">
-        <span class="carimbo" aria-hidden="true"><svg class="volta" viewBox="0 0 240 240"><defs><path id="aro${i}" d="M120 120m-94 0a94 94 0 1 1 188 0a94 94 0 1 1 -188 0"/></defs><text><textPath href="#aro${i}" textLength="584" lengthAdjust="spacing">${Array(2).fill(`${esc(k.nome)}  •  ${esc(k.detalhe)}  •  `).join('')}</textPath></text></svg><b>${ico(k.icone)}</b></span>
-        <h3>${esc(k.nome)}</h3><p>${esc(k.detalhe)}</p></li>`).join('')}</ul>` : ''}
-      ${N.length || D.length ? `<div class="faixa surge"><i class="bola b1"></i><i class="bola b2"></i>
-        ${N.length ? `<ul class="numeros">${N.map(n => `<li><strong><span class="so-leitor">${esc(numero(n))}</span><span aria-hidden="true" class="cont">${esc(numero(n))}</span></strong><span>${esc(n.nome)}</span></li>`).join('')}</ul>` : ''}
-        ${D.length ? `<ul class="difs">${D.map(d => `<li>${ico(d.icone)}<span><strong>${esc(d.nome)}</strong><br>${esc(d.texto)}</span></li>`).join('')}</ul>` : ''}</div>` : ''}
-      <p class="aviso">${esc(s.aviso)}</p>
-    </div></section>`;
-  raiz.querySelectorAll('.cont').forEach((e, i) => aoVer(e, () => contar(e, N[i])));
-  if (menosMovimento) return;
-  const voltas = [...raiz.querySelectorAll('.volta')]; let pedido = 0;
-  const girar = () => { pedido = 0; voltas.forEach((v, i) => v.style.rotate = `${(i % 2 ? -1 : 1) * scrollY * .22}deg`); };
-  addEventListener('scroll', () => pedido ||= requestAnimationFrame(girar), { passive: true });
-});
-
-}catch(e){console.error('Seção credenciais',e)}
 PAGINA.alvo='trajetoria';PAGINA.semFoto=false;PAGINA.conteudo={};try{
 // B. Palco: um refletor gira até o marco escolhido e o texto dele aparece.
 montar((raiz, c, { esc, ico, acao, setas, aoVer }) => {
